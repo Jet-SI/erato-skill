@@ -4,9 +4,9 @@ Good lyrics feel human — asymmetric, surprising, specific. AI-generated lyrics
 
 ## Structural patterns to break
 
-### Over-symmetry
-- **Bad**: Every line is exactly the same length (7-7-7-7 or 10-10-10-10)
-- **Good**: Vary line lengths within a section (7-10-5-8). Short lines create breath; long lines create flow.
+### Unintentional symmetry
+
+Vary free lines when a repeated cadence feels mechanical. In a fixed meter, retain every target length. Try moving the pause or changing the syntax. Parallel lines, chants and refrains can be deliberate.
 
 ### Predictable rhythm
 - **Bad**: Every section follows "image → feeling → image → feeling"
@@ -19,7 +19,7 @@ Good lyrics feel human — asymmetric, surprising, specific. AI-generated lyrics
 ## Vocabulary to avoid
 
 ### "万能抒情词" (universal sentiment words)
-These words appear in 90% of AI lyrics and say almost nothing:
+These words can sound generic when the lyric gives them no particular context.
 
 - 梦想 / 远方 / 心里的光 / 温柔以待
 - 岁月静好 / 不负韶华 / 星辰大海
@@ -41,9 +41,9 @@ These add syllables without adding meaning. Cut them or replace with a concrete 
 
 If you catch yourself writing these, find a fresher vehicle. "时间" doesn't have to be a river — it could be a landlord raising rent, a stain spreading on a ceiling, a playlist you forgot to update.
 
-## The "surprise density" rule
+## An unexpected detail
 
-Every verse should have at least ONE word or image that the reader doesn't expect. This is what makes lyrics memorable.
+When a verse could belong to any song, try one detail particular to this speaker or scene. Allow it to return if its meaning changes.
 
 **Low surprise** (AI-typical):
 > 我站在窗前看着远方 / 思念像风一样飘荡
@@ -59,20 +59,14 @@ The second version has a *specific* unexpected detail (空调外机, 第七台) 
 Instead of perfect A-A-A-A parallel structure, try A-A-A-B (break the pattern on the last line) or A-B-A-C (alternate).
 
 ### Length surprise
-If verses are 8 lines, make the bridge 2 lines. If the chorus is 6 lines, make one chorus 7 (add a tag line).
+When the form is open, a short bridge or a final tag can change the pace. Keep a supplied grid intact.
 
 ### Register shift
 Drop one colloquial/spoken line into an otherwise literary section. Or one literary image into an otherwise plain section. The contrast creates texture.
 
 ## Self-check
 
-After writing, scan for:
-
-1. Are there 3+ lines in a row with the same character count? → Vary at least one.
-2. Is every sentence a statement? → Convert one to a question or fragment.
-3. Count "万能抒情词" — if more than 2 in the whole song, replace them.
-4. Is there at least one "surprise" image per verse? If not, find the most generic line and make it specific.
-5. Read the chorus aloud — does it sound like it could be from any song? If yes, it needs more personality.
+Ask whether repetition serves the speaker, melody or memory of the song. Where it feels accidental, try a fresh verb, a different pause or a line of dialogue. In a chorus, check whether the central phrase belongs to this song. Avoid editing to satisfy word or image quotas.
 
 ## 画面感自检（Visual Test）
 
@@ -129,7 +123,7 @@ If you can't answer any of these = the lyrics are too abstract, lacking visual p
 ```
 → The image carries emotional weight through metaphor
 
-Good lyrics reach at least **Level 2**. Excellent lyrics operate at **Level 3-4**.
+Choose the detail level that suits the voice. A still image can carry a whole verse.
 
 ### 实战练习
 
@@ -167,11 +161,4 @@ Good lyrics reach at least **Level 2**. Excellent lyrics operate at **Level 3-4*
 
 ## 画面感 Self-check
 
-写完后，逐段检查：
-- [ ] 每段至少有 2 个具体物件或场景？
-- [ ] 至少达到 Level 2（有动作或变化）？
-- [ ] 闭上眼睛能"看到"画面？
-- [ ] 画面是否独特（不是"月亮/星星/海"这种通用画面）？
-- [ ] 副歌的画面是否比主歌更强烈/更大/更有冲击力？
-
-如果有任何一项答"否"，找出最抽象的那句，用具体意象重写。
+找出最能代表这首歌的一处细节。试着把它换成另一首歌里的通用句子，看看会损失什么。如果没有损失，再考虑换成更具体的动作、物件或对白。需要直接喊出或轻声重复的句子，可以保留原有的简洁。

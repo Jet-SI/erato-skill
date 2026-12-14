@@ -1,43 +1,23 @@
-# Per-Mode Self-Check
+# 交稿前检查
 
-After writing the lyrics, run the checklist for the mode you used. If any item fails, revise before formatting the output.
+选择当前任务对应的检查。先修正明确的约束错误，再判断哪些建议能改善作品。保留有意的重复和留白。
 
-## Imitation 仿写
+## 所有模式
 
-- [ ] Is the emotional core still the source song's? (Not a different feeling wearing the same clothes.)
-- [ ] Is the literal narrative replaced? (No source-song lines or signature imagery copied.)
-- [ ] Does the new wording sound like the target artist — vocabulary, viewpoint, imagery, sentence patterns?
-- [ ] Does the structure (section count, lines per section, chorus position) match the source?
-- [ ] Is the emotional arc per section the same as the source?
-- [ ] Does Verse 2 offer a different angle from Verse 1? (Not a diluted repeat.)
-- [ ] Is there at least one "surprise" image per verse? (See anti-ai-patterns.md)
-- [ ] Are per-line character counts within ±2 of the original? (±0 if melody-first is active.)
+- 用户指定的语言、段落、锁定原句、修改范围、版本数和导出方式都保留了吗？
+- 哪个动作、声音、意象或说话方式让人认出这首歌？有无可以删掉的套话、凑韵和别扭语序？
+- 出现第二段时，是否带来时间、视角、细节或后果的变化？有意复沓是否有作用？
+- 有副歌时，记忆点靠什么成立？无副歌时，故事、画面或句式如何推进？不要为检查补写副歌或桥段。
+- 有无挪用参考作品的标志性金句？长句有无合适的气口？
 
-## Creation 创作
+## 分模式
 
-- [ ] Is the theme expressed clearly with concrete imagery, not abstract sentiment?
-- [ ] Does the lyric sound like the target artist along the six dimensions (especially vocabulary and signature imagery)?
-- [ ] Does the chorus have a memorable hook line — stands alone when read out of context?
-- [ ] Are the rhymes natural, not forced (no awkward word choice just to land a rhyme)?
-- [ ] Did you avoid lifting signature lines from the artist's catalog?
-- [ ] Does Verse 2 shift angle from Verse 1? (Time, viewpoint, consequence, or deeper layer.)
-- [ ] Is there at least one "surprise" image per verse?
+- **仿写**。保留情感内核与段落走向，换掉原作的表层叙事和标志性意象。核对每段行数、押韵位置和已知逐行字数，普通仿写容差 ±2，填词容差 0。
+- **创作**。主题能否从具体处境读出来？用词、语气和演唱节奏是否适合目标歌手？
+- **原创**。风格是否落实到句式、视角和节奏？混合风格能否听出同一个叙述者？
 
-## Original 原创
+## 叠加要求
 
-- [ ] Did the style spec (abstract / mix / snippets) actually shape the wording, or is the lyric stylistically generic?
-- [ ] Did you avoid "AI-flavored" patterns: over-balanced parallelism, vague abstract sentiment ("梦想 / 远方 / 心里的光"), filler adjectives?
-- [ ] Does the imagery have specificity — at least a few concrete physical details?
-- [ ] Does the structure match the theme (no through-composed for a hook-driven anthem, etc.)?
-- [ ] If artist mix: is the result the *intersection* of styles, or an awkward stitch of two voices?
-- [ ] Does Verse 2 shift angle from Verse 1?
-- [ ] Is there at least one "surprise" image per verse?
-
-## Melody-First 填词
-
-- [ ] Does every line match the given character count exactly (±0)?
-- [ ] If stress patterns were given: do stressed syllables land on strong beats?
-- [ ] If pitch contours were given (Cantonese): do tone buckets align with melody direction?
-- [ ] Are rhyme positions maintained despite the tight character constraints?
-- [ ] Does meaning still flow naturally between lines? (No awkward enjambment forced by count constraints.)
-- [ ] Are held-note positions filled with open vowels (not checked tones in Cantonese)?
+- **填词**。按 `melody-first-mode.md` 运行校验。逐字核对节拍与音高槽位，检查重音能否落在有意义的字上。固定字数优先于句长变化。
+- **粤语协音**。声调数量和唱字相等吗？没有完整音高时只标注，不给全曲评分。修订后重新核对声调和格律。
+- **局部修改**。逐行对照上一稿，仅保留用户指定的改动。

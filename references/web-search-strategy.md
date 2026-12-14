@@ -40,23 +40,11 @@ or
 ```
 (Exact match with quotes)
 
-### Attempt 4: Verify the song exists
-```
-{歌手} 专辑 {歌名}
-```
-or
-```
-{歌手} 歌曲列表 discography
-```
-
-If attempt 4 also fails to confirm the song exists, the song may:
-- Not exist (user misremembered the title)
-- Be extremely new (not yet indexed)
-- Be an unreleased/live-only track
+If the three attempts fail to establish the source, ask the user for the exact title, artist or lyrics.
 
 ## When to stop searching and ask the user
 
-Stop after **2 failed attempts** (not 4) if:
+Stop after **2 failed attempts** if:
 - The song title seems unusual or possibly misspelled
 - The artist is well-known but the song doesn't appear in any results
 - Results return completely unrelated content
@@ -81,11 +69,6 @@ When profiling an unfamiliar artist:
 {歌手} 作词人 御用
 ```
 (Find who writes for them)
-
-### Attempt 3:
-```
-{歌手} 音乐风格 评价
-```
 
 ## Rules
 

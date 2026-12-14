@@ -28,9 +28,9 @@ Vowels have different "openness" — how wide the mouth opens to produce them. O
 
 ## Rules of thumb
 
-### 1. Chorus peak = open vowels
+### 1. Open vowels at a peak
 
-The highest emotional moment (usually the hook line or the last line of the chorus) should end with an open vowel. This lets the singer "open up" on the climax.
+For a projected or held peak, try an open vowel. A restrained line or a quiet ending may benefit from a closer sound. Avoid inferring the highest note from emotional intensity alone.
 
 - ✅ "我在这里等你回**来**" (ai — open)
 - ❌ "我在这里等你回**去**" (ü — closed, feels swallowed)
@@ -59,17 +59,6 @@ The last character of each line gets the most vocal weight. Prioritize:
 
 Singers need to breathe. Lines longer than ~12 characters (Mandarin) or ~10 characters (Cantonese) should have a natural pause point (a comma, a phrase break) where the singer can catch breath without breaking meaning.
 
-## Scoring (optional)
-
-When reviewing a completed lyric for singability:
-
-- Check the chorus hook line's final vowel: open = +1, closed = -1
-- Check held-note positions (if known): open vowel = +1, checked tone = -2
-- Check for breath points in long lines: present = +1, missing = -1
-- Sum across the song. Positive = good singability. Negative = revise.
-
 ## Application in workflow
 
-- **While writing**: prefer open-vowel words at emotional peaks, especially line-final positions in the chorus
-- **Self-check**: after writing, scan chorus line endings — if more than half are closed vowels, swap where possible without breaking meaning
-- **Don't over-optimize**: singability is one factor among many. A perfect image with a closed vowel beats a generic image with an open vowel.
+Check natural breathing and the articulation of known high or held notes. Adjust pauses and word choice within any fixed meter. For a chorus, listen for a comfortable vowel on its important sustained notes. For a song without one, follow the actual phrase endings. Keep meaning and deliberate vocal color. Use the separate Cantonese scoring method only with reliable pitch and tone data.

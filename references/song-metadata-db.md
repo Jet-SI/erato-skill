@@ -53,7 +53,7 @@ Each entry contains only structural/analytical metadata — never full lyrics or
 
 ## How to use
 
-- **Imitation mode**: look up the source song's structure, line counts, and emotional arc. Use these as hard constraints.
+- **Imitation mode**: look up the source song's structure, line counts, and emotional arc. Treat these as approximate. Verify exact counts against the actual source or the user's pattern before matching lines. Never infer pitch from the summary.
 - **Creation mode**: find songs with similar themes by the target artist. Use their typical structure and line counts as a starting template.
 - **Original mode**: find songs with similar emotional arcs. Use their structure as inspiration (not constraint).
 

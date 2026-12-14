@@ -4,12 +4,7 @@ When the user wants to use the lyrics with AI music generation tools (Suno, Udio
 
 ## Trigger
 
-Activate when the user mentions:
-- "Suno" / "Udio" / "AI 作曲" / "生成音乐"
-- "导出" / "export" / "可以直接用的格式"
-- Or when the user explicitly asks for a music-tool-compatible version
-
-**Passive trigger**: If the user did NOT mention Suno during the initial request, the iteration prompt at the end of lyrics output includes a hint: "需要 Suno/Udio 导出版可以告诉我。" This avoids forcing the user to re-explain context.
+Activate for a requested Suno/Udio version, AI music export or equivalent intent. Respect "不要导出", "只要歌词" and other explicit exclusions. For a follow-up export reuse the approved lyrics. For "直接导出" skip the confirmation pause. If the task is just formatting, keep the text verbatim.
 
 ## Suno V5 Format Overview
 
@@ -39,7 +34,7 @@ JJ Lin-style Mandopop/C-Pop, blending Pop-Rock with R&B and Ballad influences. T
 
 #### How to generate the Global Style Prompt
 
-**Step 1**: Load the artist profile from `style-extraction.md` (7 dimensions for singers: vocabulary, viewpoint, rhetoric, imagery, syntax, emotion, **vocal characteristics**)
+**Step 1**: Use the existing artist profile if applicable. For original work, derive musical choices directly from the brief, lyrics and form.
 
 **Step 2**: Map the 7 dimensions to Suno's 4 musical elements:
 
@@ -184,7 +179,7 @@ Format:
 
 #### How to generate Sectional Prompts
 
-**Step 1**: Load the emotion curve from the lyrics output (e.g. `[V1] ▂▃▃▂ intensity 3-4`, `[C] ▇▇█▇ intensity 8`)
+**Step 1**: Use an existing emotion curve when available, or plan dynamics from the supplied lyrics (e.g. `[V1] ▂▃▃▂ intensity 3-4`, `[C] ▇▇█▇ intensity 8`).
 
 **Step 2**: Map emotion intensity to arrangement density:
 
@@ -195,7 +190,7 @@ Format:
 | 7-9 (high) | Full, explosive | `full band`, `powerful layered vocals`, `driving beat`, `soaring strings`, `explosive chorus` |
 | 10 (peak) | Maximum impact | `climactic peak`, `all instruments`, `vocal belting`, `maximum emotional intensity` |
 
-**Step 3**: Apply song progression logic (sections should evolve, not stay static):
+**Step 3**: Match the actual structure. The following table illustrates a pop build. For a plateau, narrative folk or a fading ending, keep the intended dynamics. A small change in texture can carry a turn. Do not add a chorus, bridge or peak to satisfy this table.
 
 | Section | Typical progression | Example prompts |
 |---|---|---|
@@ -281,7 +276,7 @@ For Remix mode (when user wants to keep original melody): recommend 40-60
 
 Use the emotion curve to decide where to insert instrumental breaks. Don't insert based on gut feeling.
 
-**Insert `[Instrumental]` when:**
+**Consider an instrumental only if the form allows one and intensity falls by at least two points. Possible locations include**
 - Between two sections where emotion intensity drops ≥2 points (cool-down moment)
 - After the first Chorus and before Verse 2 (standard breathing space)
 - Before Bridge (transition into the "third act")
@@ -381,10 +376,10 @@ Suggest a natural split point (usually after the first Chorus or before Bridge).
 When Suno export is triggered, follow these steps:
 
 **Step 1: Count characters**
-- If total lyrics > 2000 chars, add length warning and suggest split point
+- Use `python3 scripts/check_lyrics.py` on the lyric body for `total` when available. If it exceeds 2000, add a length warning and suggest a split point.
 
 **Step 2: Generate Global Style Prompt**
-- Load artist profile from `style-extraction.md` (7 dimensions)
+- Use the artist profile if available, otherwise use the requested genre, vocal color and lyric mood
 - Map to Suno's 4 musical elements
 - Write 3-5 sentence English paragraph
 - Append `, Mandarin` or `, Cantonese` based on actual lyrics language
@@ -399,14 +394,14 @@ When Suno export is triggered, follow these steps:
 - If user approves, proceed to Step 5
 
 **Step 5: Generate Sectional Prompts**
-- Load emotion curve from lyrics output
+- Reuse the lyric's emotion curve. If there is none, infer dynamics privately from the supplied text and brief.
 - Map intensity to arrangement density (1-3 sparse, 4-6 building, 7-9 full, 10 peak)
-- Apply song progression logic (Intro sparse → Verse intimate → Chorus explosive → Bridge contrast → Outro resolution)
+- Follow the existing sections and their dynamics, including quiet endings and songs without a chorus
 - Ensure variety across sections (don't repeat prompts)
 
 **Step 6: Insert `[Instrumental]` breaks**
 - Use emotion curve to decide placement
-- Insert when intensity drops ≥2 points
+- Consider a break only on drops of ≥2 points and when allowed by the structure and length
 - Standard positions: after first Chorus, before Bridge
 - Don't insert when building continuously or before Final Chorus
 
@@ -417,8 +412,8 @@ When Suno export is triggered, follow these steps:
 
 **Step 8: Output export version**
 - Format: Global Style Prompt + Parameters + Sectional Prompts + Lyrics
-- Strip metadata header (【模式】【语言】etc.)
-- Add usage instructions
+- Strip metadata, tone annotations, scores and emotion charts. Keep original line breaks and words.
+- Add usage instructions unless the user wants only ready-to-paste fields
 - If split needed, mark split point with `--- 建议在此处分段生成 ---`
 
 ---
@@ -465,7 +460,7 @@ When the user wants to upload an audio file and remix it (keep original melody, 
 - Keep section tags and sectional prompts
 - Place `[Instrumental]` based on emotion curve cool-down points (see rules above)
 - Don't add `[Intro]` or `[Outro]` unless the song structure calls for it
-- The export is an ADDITIONAL output — always show the standard format first, then the export version below it
+- For a new song include the standard lyrics first unless the user asks for export only. For follow-up exports use the existing lyrics without repeating the standard version.
 - Language in Global Style Prompt must match the actual lyrics language, not the artist's "default" language
 - Global Style Prompt must be a detailed paragraph (3-5 sentences), NOT a tag list
 - Sectional Prompts must vary across sections — don't repeat the same instruction

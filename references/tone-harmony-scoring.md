@@ -1,105 +1,34 @@
-# Tone-Harmony Scoring (协音评分)
+# 粤语协音评分
 
-## Overview
+只在用户开启协音、每个唱字都有可靠声调及对应音高时报告分数。只给字数、重音、歌名或情绪曲线时，按 `cantonese-tones.md` 标调即可。部分音高可检查已知位置，全文不评分。不要从歌词声调反推目标旋律。
 
-When Cantonese tone-harmony mode is on, after annotating each line with tone numbers, run this scoring system to identify potential 拗音 (tone-melody clashes) and give the user a quality score.
+## 输入和算法
 
-## Scoring Method
+按 `melody-first-mode.md` 的 JSON 示例运行 `python3 scripts/check_lyrics.py --json`。声调由作词者根据读音标注，脚本只核对给定数据。数字用于比较同一旋律的不同稿件，长歌有更多可扣分位置，不宜跨歌排名。
 
-### Step 1: Identify high-risk positions
+| 字调 | 对应音区 |
+|---|---|
+| 1、2、7 | 高 |
+| 3、8 | 中 |
+| 4、5、6、9 | 低 |
 
-Not every character position matters equally. These positions are most sensitive to tone clashes:
+字调与目标音区不同，或 7、8、9 落在标明的长音位，均列入 `clashes`。同一字位只按最高一档扣一次，保留全部原因。
 
-**High-risk positions** (weight × 3):
-- Line-final character (句尾字) — the ear lingers here
-- Rhyme position (押韵字) — listener expects resolution
-- First character of a line (句首字) — sets the tonal expectation
-- Held notes (长音位) — if melody info is available
+| 字位 | 扣分 |
+|---|---|
+| 句首、句尾、押韵位或长音位 | 8 |
+| 其余标记 X 的重音或停顿前位置 | 4 |
+| 其他位置 | 2 |
 
-**Medium-risk positions** (weight × 2):
-- Stressed syllables in the phrase
-- Characters before a pause/breath
+至少两个显式押韵位均同音区加 5 分。至少两行且句尾全部同音区加 3 分。总分为 100 减去扣分再加奖励，限制在 0–100。90 及以上为 A，75–89 为 B，60–74 为 C，低于 60 为 D。奖励可能抵消扣分，仍要逐项看冲突。
 
-**Low-risk positions** (weight × 1):
-- All other characters (passing tones)
+## 使用结果
 
-### Step 2: Check each character against its bucket
-
-For each character, determine if its tone bucket matches the expected melodic direction:
-
-| Tone bucket | Tones | Expected melody |
-|---|---|---|
-| High | 1, 2, 7 | High notes, rising phrases |
-| Mid | 3, 8 | Middle register |
-| Low | 4, 5, 6, 9 | Low notes, falling phrases |
-
-**Without melody input** (most common case): check for internal consistency within a line:
-- Characters in the same phrase position across lines should have similar tone heights
-- Rhyme words across lines should be in the same or adjacent bucket
-- Avoid placing a tone-1 (high) character where the surrounding context implies low register
-
-**With melody input** (if user provides pitch contour): directly compare tone bucket to melody pitch.
-
-### Step 3: Calculate score
+- `errors` 非空时先修正输入或字数。`score` 为 null 时不要输出分数或等级。读音不明用 (?) 标注，在脚本中省略该行 tones，保留该行 text。
+- 低于 75 分时，在允许修改的范围内尝试换字或调整语序。保持字数、语义与用户锁定的原句，重标读音并复算。若仍有冲突，说明具体位置和取舍，避免反复牺牲词意。
+- 报告最终分数、等级和剩余问题。分数仅为音区匹配的估计，无法验证实际演唱效果。示例为两行句尾同音区、无显式押韵标记、一个长音位入声，计算为 100 − 8 + 3。
 
 ```
-Score = 100 - (penalty points)
-
-Penalty per clash:
-- High-risk position clash: -8 points
-- Medium-risk position clash: -4 points  
-- Low-risk position clash: -2 points
-
-Bonus:
-- Rhyme words all in same tone bucket: +5
-- Line-final tones follow a consistent pattern (e.g. all mid/low): +3
+【协音评分】95/100（A，按所给音高估算）
+第 2 行第 1 字「出」为入声，落在长音位，建议试唱确认。
 ```
-
-### Step 4: Grade and report
-
-| Score | Grade | Meaning |
-|---|---|---|
-| 90-100 | A | Excellent harmony, professional level |
-| 75-89 | B | Good, minor issues that most listeners won't notice |
-| 60-74 | C | Acceptable, some noticeable clashes |
-| Below 60 | D | Needs revision, multiple obvious clashes |
-
-## Output Format
-
-After the lyrics with tone annotations, append a scoring section:
-
-```
----
-
-【协音评分】82/100 (B)
-
-⚠️ 潜在拗音：
-- [Verse 1] 第3行「xxx」第4字「字」(tone 6/低) 处于句首高位，建议换为同义高声字
-- [Chorus] 第2行 押韵字「xxx」(tone 4/低) 与其他押韵字 (tone 1, 1, 3) 不一致
-
-✅ 优点：
-- 副歌押韵字声调统一（全部 mid/high bucket）
-- 句尾字走向一致
-```
-
-## When to apply
-
-- **Always** when tone-harmony mode is on
-- Run scoring **after** writing and annotating, as a final quality gate
-- If score < 75 (grade C or below), automatically attempt to fix the flagged positions before presenting to user
-- If score ≥ 75, present as-is with the score report
-
-## Fixing flagged positions
-
-When a clash is identified:
-
-1. Find synonyms or near-synonyms in the correct tone bucket
-2. If no good synonym exists, restructure the phrase to move the problematic character to a low-risk position
-3. If restructuring breaks the meaning, keep the original and note it as an accepted trade-off
-4. Re-score after fixes
-
-## Limitations
-
-- Without actual melody input, scoring is based on internal tonal consistency and conventional patterns — it's an approximation, not absolute
-- The model's Cantonese tone knowledge may have errors for rare characters — flag uncertainty with "(?)" in annotations
-- Checked tones (7/8/9) on long held notes are always flagged regardless of bucket match (they're too short for sustained notes)

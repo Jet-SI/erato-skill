@@ -1,16 +1,15 @@
 # Cantonese Tones and Lyric Harmony (协音)
 
-Loaded only when the Cantonese tone-harmony mode is on. Cantonese has 9 tonal categories; lyrics must align tone height with melody height or the listener hears a different word.
+Use this guide for Cantonese tone annotation or when writing to a supplied contour. This skill groups Cantonese readings into nine categories for comparison with a melody.
 
 ## Two modes of tone-harmony work
 
-**With melody** (melody-first + tone-harmony):
+**With complete pitch and reliable readings** (tone-harmony on):
 - You know the pitch contour, so you can actively choose tone-matched characters while writing
 - Annotation + scoring + optimization
 
-**Without melody** (tone-harmony only):
-- You don't know the pitch contour, so you can only annotate existing lyrics
-- Annotation only, no optimization
+**Without complete pitch** (including meter or stress alone):
+- Annotate only. Do not infer pitch or score the whole lyric. If some lines have a known contour, check those positions only.
 - Tell the user: "已标注声调，如需优化协音请提供旋律音高信息"
 
 ## The 9-tone system
@@ -37,7 +36,7 @@ Group tones into three pitch buckets:
 - **Mid bucket**: 3, 8
 - **Low bucket**: 4, 5, 6, 9
 
-A character whose tone bucket clashes with the melody pitch produces "拗音" — the listener hears a different word than the one written.
+A mismatch can make a word harder to recognize. The three buckets are a rough screening aid. Review flagged positions in the whole phrase.
 
 Working principle when writing:
 
@@ -50,15 +49,15 @@ Working principle when writing:
 
 When the user asks for tone-harmony output:
 
-1. Convert each character to its tone number using the table above.
+1. Assign one tone per sung character using the in-context reading. Ignore punctuation, whitespace and section tags. For entering tones convert Jyutping finals -p/-t/-k marked 1/3/6 to 7/8/9.
 2. For multi-tonal characters (多音字), pick the tone for the in-context reading. If unsure, search "字 + 粤语读音" or note both options.
 3. Append the tone numbers as a space-separated list in brackets after each line.
 
 Example:
 
 ```
-我願意               [5 6 1]
-為你寫一首歌          [4 5 2 1 7 1]
+我願意               [5 6 3]
+為你寫一首歌          [6 5 2 7 2 1]
 ```
 
 ## Common pitfalls
